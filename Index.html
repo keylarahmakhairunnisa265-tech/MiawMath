@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math Cooking</title>
+<style>
+:root{--pk:#ff6fa5;--rd:#e63946;--yl:#ffd43b;--cr:#fff6e5;--br:#8a4b2a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:"Trebuchet MS","Comic Sans MS",system-ui,sans-serif;color:#4a2a1a;overflow:hidden}
+.bg{position:fixed;inset:0;z-index:0;background:repeating-linear-gradient(90deg,#ffd6e5 0 38px,#ffc4da 38px 40px),#ffd6e5}
+.bg:before{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(#ffd43b 0 10px,#c8794a 10px);border-top:4px solid #a85d34}
+.bg>*{position:absolute;line-height:1}
+.fr{left:2%;bottom:58px;height:clamp(100px,16vh,140px)}.fr svg{height:100%;width:auto;display:block;filter:drop-shadow(0 4px 0 rgba(150,60,80,.25))}
+.fr:after{content:"";position:absolute;right:8px;top:30%;width:6px;height:30%;background:#e63946;border-radius:4px}
+.ov{right:3%;bottom:64px;width:86px;height:64px;background:#555;border:4px solid #333;border-radius:12px}
+.ov:before{content:"";position:absolute;inset:26% 12% 12%;background:#ffb347;border:3px solid #222;border-radius:8px;animation:gl 2s infinite alternate}
+.ov:after{content:"● ● ●";position:absolute;top:2px;left:0;right:0;text-align:center;color:#ffd43b;font-size:12px}
+@keyframes gl{to{background:#ff7a3d}}
+.ch{left:52%;top:10px;display:flex;gap:4px;align-items:flex-end;opacity:.7}.ch:after{content:"P(A|B)";font-size:11px;font-weight:800;color:#c1124f;margin-left:4px}
+.ch i{width:12px;background:#e63946;border-radius:3px 3px 0 0}
+.dc{font-size:clamp(22px,4vw,38px);opacity:.55;animation:fl 4s ease-in-out infinite alternate}
+@keyframes fl{to{transform:translateY(-10px) rotate(8deg)}}
+.tbl{left:0;right:0;bottom:0;height:56px;display:flex;justify-content:space-around;align-items:flex-end;font-size:clamp(20px,4.6vw,36px);padding-bottom:4px;overflow:hidden}
+.cb{background:#e8c08a;border:2px solid #b5835a;border-radius:6px;padding:0 4px}
+.st{animation:rise 2.4s infinite;opacity:0}@keyframes rise{from{transform:translateY(0);opacity:.8}to{transform:translateY(-34px);opacity:0}}
+.rail{left:64%;top:6px;font-size:22px;display:none;gap:6px}.dc.l{display:none}
+header{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:8px 14px}
+header b{font-size:22px;color:var(--rd);text-shadow:2px 2px #fff}
+#wrap{position:relative;z-index:1;height:calc(100% - 122px - clamp(100px,16vh,140px));display:flex;flex-direction:column;gap:6px;padding:0 12px 12px;max-width:1000px;margin:auto}
+#host{display:flex;align-items:center;gap:8px;flex:none}
+#cat{width:clamp(70px,16vh,120px);flex:none;animation:bn 1.6s ease-in-out infinite}
+@keyframes bn{50%{transform:translateY(-6px) rotate(-2deg)}}
+#bub{background:#fff;border:3px solid var(--pk);border-radius:18px;padding:8px 12px;font-size:clamp(13px,2.4vw,17px);position:relative;flex:1;box-shadow:3px 3px 0 var(--pk)}
+#bub:before{content:"";position:absolute;left:-12px;top:40%;border:8px solid transparent;border-right:12px solid var(--pk);border-left:0}
+#main{flex:1;overflow-y:auto;min-height:0}
+.card{background:rgba(255,246,229,.96);border:4px solid var(--yl);border-radius:22px;padding:16px;box-shadow:0 6px 0 #e0a800;animation:pp .4s}
+@keyframes pp{from{transform:scale(.92);opacity:0}}
+@media(min-aspect-ratio:1/1){#wrap{flex-direction:row;align-items:flex-start;max-width:none;margin:0;height:calc(100% - 112px);padding:0 clamp(76px,13vw,150px) 4px clamp(100px,17vw,200px);gap:12px}#host{flex-direction:column;width:clamp(130px,22vw,210px);padding-top:4px}#cat{width:clamp(70px,22vh,140px)}#bub:before{display:none}#main{height:100%;max-width:760px}.fr{left:1.5%;bottom:56px;height:min(66vh,23vw)}.ov{right:1.5%;bottom:60px;width:clamp(70px,10vw,130px);height:24vh}.rail{display:flex}.dc.p{display:none}.dc.l{display:block}}
+h1{font-size:clamp(30px,7vw,52px);margin:4px 0;color:var(--rd);text-shadow:3px 3px #ffd43b;text-align:center}
+h2{margin:6px 0 10px;font-size:clamp(18px,3.4vw,24px);color:#c1124f}
+p{line-height:1.5;margin:6px 0}.sub{text-align:center;font-size:18px}.emo{font-size:44px;text-align:center;margin:14px 0;letter-spacing:12px}
+.tag{display:inline-block;background:var(--pk);color:#fff;border-radius:12px;padding:2px 10px;font-size:13px;font-weight:700}
+button{font:inherit;cursor:pointer;border:0;transition:transform .15s}
+button:hover,.jig{animation:jig .55s}
+@keyframes jig{0%{transform:scale(1)}25%{transform:scale(1.14,.86) rotate(-3deg)}50%{transform:scale(.92,1.1) rotate(3deg)}75%{transform:scale(1.05,.97)}100%{transform:scale(1)}}
+.btn{display:block;margin:12px auto 0;background:linear-gradient(var(--pk),var(--rd));color:#fff;font-weight:800;font-size:18px;padding:12px 28px;border-radius:30px;box-shadow:0 5px 0 #a3122d}
+.btn.big{font-size:28px;padding:16px 46px}.btn.alt{background:linear-gradient(#ffd43b,#ffa502);color:#6b3a00;box-shadow:0 5px 0 #c77f00}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:10px 12px;border-radius:16px;background:#fff;border:3px solid var(--pk);font-size:17px;font-weight:700;color:#4a2a1a}
+.opt.ok{background:#b7f0b1;border-color:#2e9e3e}.opt.no{background:#ffc2c2;border-color:var(--rd)}.opt:disabled{cursor:default}
+.ex,.ans{background:#fff3b0;border-radius:14px;padding:10px 12px;margin:10px 0;line-height:1.5}
+.track{position:relative;height:16px;background:#fff;border:3px solid var(--br);border-radius:10px;margin:22px 18px 14px}
+.fill{height:100%;background:linear-gradient(90deg,var(--yl),var(--rd));border-radius:6px;transition:width .8s}
+.pot{position:absolute;top:-26px;font-size:30px;transform:translateX(-50%);transition:left .8s}
+.hearts{float:right;font-size:20px}.dish{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.dish button{flex:1 1 130px;background:#fff;border:4px solid var(--pk);border-radius:20px;padding:14px;font-size:18px;font-weight:800;color:#4a2a1a}
+.dish span{display:block;font-size:46px}.big2{font-size:64px;text-align:center;font-weight:900;color:var(--rd)}
+.chef{font-size:80px;text-align:center;animation:bn 1s infinite}
+textarea{width:100%;border:3px solid var(--pk);border-radius:12px;padding:8px;font:inherit;min-height:56px}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:4px 8px;border-bottom:1px dashed #d9a}
+.f{background:#fff;border-radius:10px;padding:6px 10px;text-align:center;font-weight:800;color:#c1124f;margin:8px 0}
+#mute{background:#fff;border:3px solid var(--pk);border-radius:50%;width:42px;height:42px;font-size:20px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<div class="bg" aria-hidden="true">
+<div class="fr"><svg viewBox="0 0 120 190"><defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffd0e0"/></linearGradient></defs>
+<rect x="8" y="4" width="104" height="178" rx="14" fill="url(#fg)" stroke="#e63946" stroke-width="5"/><path d="M8 62h104" stroke="#e63946" stroke-width="5"/>
+<rect x="20" y="10" width="44" height="5" rx="2.5" fill="#fff" opacity=".9"/>
+<rect x="18" y="26" width="7" height="26" rx="3.5" fill="#ffc933" stroke="#e08a00" stroke-width="2"/><rect x="18" y="74" width="7" height="52" rx="3.5" fill="#ffc933" stroke="#e08a00" stroke-width="2"/>
+<text x="76" y="46" font-size="22">🍅</text>
+<g transform="rotate(-5 80 95)"><rect x="60" y="78" width="40" height="34" rx="3" fill="#fff59d" stroke="#e0c200"/><path d="M66 88h28M66 96h22M66 104h16" stroke="#c1124f" stroke-width="2.5" stroke-linecap="round"/></g><circle cx="80" cy="78" r="5" fill="#e63946"/>
+<path d="M44 150c-9-9 2-18 6-10 4-8 15 1 6 10l-6 7z" fill="#ff6fa5"/>
+<rect x="22" y="181" width="12" height="7" rx="3" fill="#8a4b2a"/><rect x="86" y="181" width="12" height="7" rx="3" fill="#8a4b2a"/></svg></div><div class="ov"></div>
+<div class="ch"><i style="height:14px"></i><i style="height:26px"></i><i style="height:20px"></i></div>
+<div class="rail">🍳🥄🔪🧤🎽🥣</div>
+<span class="dc l" style="left:2%;top:14%">➗</span><span class="dc l" style="left:7%;top:28%">🍅</span><span class="dc l" style="left:2%;top:41%">🧅</span>
+<span class="dc l" style="right:2%;top:14%">%</span><span class="dc l" style="right:6%;top:30%">🌶️</span><span class="dc l" style="right:2%;top:46%">🍄</span>
+
+<div class="tbl"><span class="cb">🧅🔪</span>🥣🍳<span style="position:relative">🫕<b class="st" style="position:absolute;left:4px;top:-12px;font-size:16px">💨</b></span>🥄🧂🥚🍅🍄🧀🌶️🍶🧤</div>
+</div>
+<header><b>🍳 Math Cooking</b><button id="mute" aria-label="Mute atau unmute" onclick="mute()">🔊</button></header>
+<div id="wrap"><div id="host">
+<svg id="cat" viewBox="0 0 120 120"><polygon points="22,42 28,8 52,30" fill="#ff9f43"/><polygon points="98,42 92,8 68,30" fill="#ff9f43"/><polygon points="29,32 31,18 42,28" fill="#ffb3c6"/><polygon points="91,32 89,18 78,28" fill="#ffb3c6"/>
+<ellipse cx="60" cy="72" rx="42" ry="36" fill="#ffb347"/><path d="M52 40q8 8 16 0M48 46v8M72 46v8M60 44v8" stroke="#e8851a" stroke-width="4" fill="none" stroke-linecap="round"/>
+<ellipse cx="44" cy="68" rx="6" ry="8" fill="#fff"/><ellipse cx="76" cy="68" rx="6" ry="8" fill="#fff"/><circle cx="45" cy="69" r="4" fill="#222"/><circle cx="77" cy="69" r="4" fill="#222"/>
+<circle cx="31" cy="82" r="6" fill="#ff8fb3" opacity=".8"/><circle cx="89" cy="82" r="6" fill="#ff8fb3" opacity=".8"/><polygon points="56,78 64,78 60,83" fill="#e63946"/>
+<path id="mo" d="M50 86q10 10 20 0" stroke="#7a2a2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M10 76h18M10 84l17-3M110 76H92M110 84L93 81" stroke="#7a4a2a" stroke-width="2"/>
+<rect x="38" y="6" width="44" height="14" rx="4" fill="#fff" stroke="#ddd"/><ellipse cx="60" cy="8" rx="26" ry="9" fill="#fff" stroke="#ddd"/></svg>
+<div id="bub"></div></div><div id="main"><div id="app"></div></div></div>
+<script>
+const $=s=>document.querySelector(s);
+/* ===== AUDIO (Web Audio API, tanpa file eksternal) ===== */
+let AC,MG,muted=false,bT=null,st=0;
+function ctx(){if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=.5;MG.connect(AC.destination)}if(AC.state=='suspended')AC.resume();return AC}
+function tone(f,d,ty='sine',v=.2,t0=0,sl){if(muted)return;const c=ctx(),o=c.createOscillator(),g=c.createGain(),t=c.currentTime+t0;o.type=ty;o.frequency.setValueAtTime(f,t);if(sl)o.frequency.exponentialRampToValueAtTime(sl,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(MG);o.start(t);o.stop(t+d+.02)}
+function noise(d,f,v=.3,ty='bandpass'){if(muted)return;const c=ctx(),b=c.createBuffer(1,c.sampleRate*d,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;const s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();s.buffer=b;fl.type=ty;fl.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);s.connect(fl);fl.connect(g);g.connect(MG);s.start()}
+const sfx={pop:()=>tone(500,.12,'sine',.3,0,950),chop:()=>{noise(.07,1800,.6);tone(160,.08,'square',.1)},sizzle:()=>noise(1,6500,.2,'highpass'),
+ding:()=>{tone(1318,.5,'sine',.25);tone(1760,.7,'sine',.2,.08)},good:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.18,'triangle',.25,i*.08)),
+bad:()=>{tone(300,.25,'sawtooth',.15,0,150);tone(200,.35,'sawtooth',.15,.2,90)},drama:()=>{[196,196,196,147].forEach((f,i)=>tone(f,.4,'sawtooth',.15,i*.45));noise(.3,300,.4,'lowpass')}};
+const ML=[523,659,784,659,880,784,659,587,523,659,784,1047,880,784,659,587],BS=[131,131,175,196];
+function step(){if(muted||!AC)return;tone(ML[st%16],.2,'triangle',.09);if(st%4==0)tone(BS[(st/4|0)%4],.45,'square',.05);if(st%2==1)noise(.03,7000,.05,'highpass');st++}
+function bgm(){ctx();if(!bT)bT=setInterval(step,230)}
+function mute(){muted=!muted;$('#mute').textContent=muted?'🔇':'🔊';if(!muted)sfx.pop()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.id=='mute')return;b.classList.remove('jig');void b.offsetWidth;b.classList.add('jig');sfx.pop()});
+/* ===== KUCING HOST ===== */
+function say(t,m){$('#bub').innerHTML=t;$('#mo').setAttribute('d',m=='sad'?'M50 92q10-10 20 0':m=='wow'?'M52 84q8 14 16 0z':'M50 86q10 10 20 0');$('#mo').setAttribute('fill',m=='wow'?'#e63946':'none')}
+function show(h){$('#app').innerHTML='<div class="card">'+h+'</div>';$('#main').scrollTop=0}
+/* ===== DATA ===== */
+const S={};const rs=()=>Object.assign(S,{pts:0,dish:'',qi:0,lives:3,cc:0,mi:0,mode:'p'});
+const M=[
+{k:'Materi 1',t:'Peluang Bersyarat',s:'Peluang bersyarat = peluang kejadian A jika kejadian B sudah terjadi. Seperti memilih bahan setelah satu bahan terambil!',h:'<p>Peluang A <b>jika B sudah terjadi</b> ditulis P(A|B).</p><div class="f">P(A|B) = P(A∩B) ÷ P(B)</div><p>Pada pengambilan <b>tanpa pengembalian</b>, jumlah bahan berkurang setelah pengambilan pertama, jadi ruang sampelnya ikut mengecil.</p>'},
+{k:'Contoh 1',t:'Apel di Keranjang',s:'Coba hitung dulu di kepalamu, lalu lihat pembahasannya!',h:'<p>Keranjang berisi 3 apel merah dan 2 apel hijau. Chef mengambil 2 apel berturut-turut tanpa pengembalian. Berapa peluang apel kedua merah jika apel pertama merah?</p>',a:'Setelah 1 apel merah terambil, sisa 4 apel dengan 2 merah.<br><b>P = 2/4 = 1/2</b>'},
+{k:'Contoh 2',t:'Kue Cokelat Berkacang',s:'Kali ini kita pakai rumus P(A|B)!',h:'<p>Di toko kue, 30% kue berisi cokelat (A) dan 12% kue berisi cokelat sekaligus kacang. Jika sebuah kue berisi cokelat, berapa peluang kue itu juga berkacang?</p>',a:'P(kacang|cokelat) = 0,12 ÷ 0,30 = <b>0,4</b>'},
+{k:'Materi 2',t:'Frekuensi Harapan',s:'Frekuensi harapan memperkirakan berapa kali kejadian muncul. Cocok untuk memperkirakan stok bahan!',h:'<p>Frekuensi harapan kejadian A dari n percobaan:</p><div class="f">Fh(A) = P(A) × n</div><p>Hasilnya adalah perkiraan, bukan hasil yang pasti.</p>'},
+{k:'Contoh 3',t:'Telur Pecah',s:'Hitung perkiraan telur pecahnya!',h:'<p>Peluang sebutir telur pecah saat dibawa adalah 0,05. Jika Chef membeli 80 telur, berapa telur yang diperkirakan pecah?</p>',a:'Fh = 0,05 × 80 = <b>4 telur</b>'},
+{k:'Contoh 4',t:'Pesanan Cupcake',s:'Contoh terakhir sebelum kita memasak!',h:'<p>Peluang pelanggan memesan cupcake adalah 2/5. Dari 60 pelanggan, berapa pelanggan yang diperkirakan memesan cupcake?</p>',a:'Fh = 2/5 × 60 = <b>24 pelanggan</b>'}];
+const D={spaghetti:{n:'Spaghetti',e:'🍝',q:[
+['Keranjang berisi 5 tomat merah dan 3 tomat hijau. Dua tomat diambil berturut-turut tanpa pengembalian. Peluang tomat kedua merah jika yang pertama merah?',['3/8','4/7','5/8','1/2','5/7'],1,'Sisa 7 tomat, 4 di antaranya merah, jadi 4/7.'],
+['P(pasta matang ∩ bumbu pas) = 3/10 dan P(bumbu pas) = 3/5. Berapa P(pasta matang | bumbu pas)?',['1/2','9/50','3/10','2/3','3/5'],0,'(3/10) ÷ (3/5) = 1/2.'],
+['Peluang sepiring spaghetti gosong adalah 0,1. Dari 50 piring, berapa yang diperkirakan gosong?',['10','5','15','1','0,5'],1,'Fh = 0,1 × 50 = 5 piring.'],
+['Peluang sebuah bawang busuk adalah 0,05. Dari 120 bawang, berapa yang diperkirakan busuk?',['12','5','6','8','60'],2,'Fh = 0,05 × 120 = 6 bawang.']]},
+pizza:{n:'Pizza',e:'🍕',q:[
+['Toples topping berisi 4 jamur dan 6 paprika. Dua topping diambil tanpa pengembalian. Peluang yang kedua paprika jika yang pertama jamur?',['3/5','2/3','5/9','4/9','1/2'],1,'Sisa 9 topping, 6 di antaranya paprika, jadi 6/9 = 2/3.'],
+['Dari 40 pelanggan, 20 memesan pizza, dan 15 dari mereka memilih ekstra keju. Peluang pelanggan memilih ekstra keju jika ia memesan pizza?',['15/40','1/2','3/4','1/4','2/3'],2,'15 ÷ 20 = 3/4.'],
+['Peluang sebuah pizza gosong adalah 0,04. Dari 150 pizza, berapa yang diperkirakan gosong?',['6','4','15','10','0,6'],0,'Fh = 0,04 × 150 = 6 pizza.'],
+['Peluang pelanggan memesan pepperoni adalah 3/5. Dari 80 pelanggan, berapa yang diperkirakan memesan pepperoni?',['24','40','48','60','36'],2,'Fh = 3/5 × 80 = 48 pelanggan.']]},
+sup:{n:'Sup Jamur',e:'🍲',q:[
+['Kotak berisi 7 jamur kancing dan 3 jamur shiitake. Dua jamur diambil tanpa pengembalian. Peluang yang kedua shiitake jika yang pertama shiitake?',['3/10','2/9','1/5','1/3','3/7'],1,'Sisa 9 jamur dan 2 di antaranya shiitake, jadi 2/9.'],
+['P(sup panas) = 0,8 dan P(sup panas ∩ asin pas) = 0,6. Berapa P(asin pas | panas)?',['0,48','0,6','0,75','0,8','0,25'],2,'0,6 ÷ 0,8 = 0,75.'],
+['Peluang semangkuk sup terlalu asin adalah 0,15. Dari 60 mangkuk, berapa yang diperkirakan terlalu asin?',['9','6','15','12','90'],0,'Fh = 0,15 × 60 = 9 mangkuk.'],
+['Peluang mangkuk dipesan dengan tambahan krim adalah 1/4. Dari 200 mangkuk, berapa yang diperkirakan memakai krim?',['25','40','50','75','100'],2,'Fh = 1/4 × 200 = 50 mangkuk.']]}};
+const CH=[
+['Dari 50 kue: 30 cokelat dan 20 vanila. 10 kue cokelat dan 5 kue vanila berhias ceri. Satu kue berceri diambil. Peluang kue itu cokelat?',['2/3','1/5','1/3','2/5','3/5'],0,'Ada 15 kue berceri, 10 di antaranya cokelat: 10/15 = 2/3.'],
+['Peluang sebuah kue gagal adalah 0,12. Chef membuat 3 loyang, tiap loyang 25 kue. Berapa kue yang diperkirakan gagal?',['3','9','12','8','15'],1,'Total 75 kue. Fh = 0,12 × 75 = 9 kue.']];
+/* ===== ALUR ===== */
+function title(p){return p>=90?['Master Chef Matematika 👑','Sempurna! Peluangmu semanis kue.']:p>=80?['Chef Handal 🥇','Hampir sempurna, terus berlatih!']:p>=70?['Koki Berbakat 🥈','Bagus! Sedikit lagi jadi Chef Handal.']:p>=50?['Koki Magang 🥉','Sudah di jalur yang benar, ayo ulangi materinya.']:['Pemula Dapur 🍳','Jangan menyerah, semua chef mulai dari nol!']}
+function home(){rs();say('Miaw! Aku Chef Mimi 🐱 Ayo masak sambil belajar peluang!','happy');
+show('<h1>Math Cooking</h1><p class="sub">Petualangan dapur Peluang Bersyarat &amp; Frekuensi Harapan</p><div class="emo">🍅🧀🍄</div><button class="btn big" onclick="bgm();goals()">▶ Start</button>')}
+function goals(){say('Ini target belajar kita hari ini!','wow');
+show('<div class="emo">🍳🥄🧂🔪🥣</div><h2>🎯 Tujuan Pembelajaran</h2><p>🍅 Menjelaskan konsep <b>peluang bersyarat</b> dari situasi dapur.</p><p>🧀 Menghitung <b>peluang bersyarat</b> pada pengambilan bahan.</p><p>🍄 Menjelaskan konsep <b>frekuensi harapan</b>.</p><p>🥕 Menghitung <b>frekuensi harapan</b> untuk memperkirakan jumlah bahan atau pesanan.</p><button class="btn" onclick="S.mi=0;mat()">Siap! ▶</button>')}
+function mat(){const p=M[S.mi];say(p.s,'happy');
+show('<span class="tag">'+p.k+'</span><h2>'+p.t+'</h2>'+p.h+(p.a?'<button class="btn alt" id="rv" onclick="rev()">🔍 Lihat pembahasan</button><div class="ans" id="an" style="display:none">'+p.a+'</div>':'')+'<button class="btn" onclick="nm()">'+(S.mi==M.length-1?'Ke Dapur! ▶':'Lanjut ▶')+'</button>')}
+function rev(){$('#an').style.display='block';$('#rv').remove();sfx.ding()}
+function nm(){S.mi++;S.mi<M.length?mat():menu()}
+function menu(){say('Mau masak apa? Pilih satu menu!','wow');
+show('<h2>👩‍🍳 Pilih Masakanmu</h2><div class="dish">'+Object.keys(D).map(k=>'<button onclick="pick(\''+k+'\')"><span>'+D[k].e+'</span>'+D[k].n+'</button>').join('')+'</div>')}
+function pick(k){S.dish=k;S.qi=0;S.mode='p';sfx.sizzle();say('Nyalakan kompor dan siapkan bahan '+D[k].n+'!','wow');
+show('<div class="chef">🔥</div><h2>Persiapan Dapur: '+D[k].n+'</h2><p>🔥 Panaskan kompor<br>🥕 Pilih bahan<br>🧮 Hitung peluang bahan-bahannya</p><p>Ada 4 soal. Jawaban benar <b>+15</b> poin. Soal tidak bisa diulang.</p><button class="btn" onclick="ask()">Mulai Memasak ▶</button>')}
+const cur=()=>S.mode=='p'?D[S.dish].q[S.qi]:CH[S.qi],tot=()=>S.mode=='p'?4:2;
+function ask(){const q=cur(),c=S.mode=='c',pc=S.qi/tot()*100;
+show((c?'<span class="hearts">'+'❤️'.repeat(S.lives)+'🖤'.repeat(3-S.lives)+'</span>':'')+'<div class="track"><div class="fill" id="fl" style="width:'+pc+'%"></div><span class="pot" id="pt" style="left:'+pc+'%">'+(c?'🍳':'🍲')+'</span></div><span class="tag">'+(c?'Tantangan ':'Soal ')+(S.qi+1)+'/'+tot()+'</span><h2>'+q[0]+'</h2>'+q[1].map((o,i)=>'<button class="opt" onclick="ans('+i+')">'+'ABCDE'[i]+'. '+o+'</button>').join('')+'<div id="fb"></div>');
+say(c?'Fokus! Nyawamu tinggal '+S.lives+'.':'Pilih jawaban terbaikmu!','happy')}
+function ans(i){const q=cur(),ok=i==q[2],c=S.mode=='c';
+document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j==q[2])b.classList.add('ok');else if(j==i)b.classList.add('no')});
+if(ok){S.pts+=c?20:15;if(c)S.cc++;sfx.chop();setTimeout(sfx.good,150);say('Yeay, tepat sekali! 🎉','wow')}else{if(c)S.lives=Math.max(0,S.lives-1);sfx.bad();say('Ups, belum tepat. Pelajari pembahasannya ya!','sad')}
+const p=(S.qi+1)/tot()*100;$('#fl').style.width=p+'%';$('#pt').style.left=p+'%';
+$('#fb').innerHTML='<div class="ex">'+(ok?'✅ Benar! ':'❌ Belum tepat. ')+q[3]+(c&&!ok?'<br>❤️ Nyawa sekarang: '+S.lives:'')+'</div><button class="btn" onclick="nx()">'+(c?'Lanjutkan ▶':'Lanjut ▶')+'</button>';
+$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function nx(){S.qi++;if(S.qi<tot())return ask();S.mode=='p'?chal():taste()}
+function chal(){S.mode='c';S.qi=0;S.lives=3;say('Saatnya masuk tantangan! Chef akan mencicipi masakanmu.','wow');
+show('<div class="chef">🍳</div><h2>Tantangan Memasak</h2><p>Ada <b>2 tantangan</b> dan <b>3 nyawa</b> ❤️❤️❤️. Tiap jawaban benar <b>+20</b> poin. Setelah itu Chef menguji rasanya!</p><button class="btn" onclick="ask()">Mulai Tantangan ▶</button>')}
+function taste(){const d=D[S.dish];say('Chef sedang mencicipi... deg-degan! 😼','wow');
+show('<div class="chef">👨‍🍳</div><h2>Chef mencicipi '+d.n+'...</h2><div class="emo" id="tv">🥄 ...</div>');sfx.drama();
+setTimeout(()=>{const g=S.cc==2,m=S.cc==1;sfx[g||m?'ding':'bad']();say(g?'Chef suka masakanmu!':m?'Lumayan, masih bisa lebih baik.':'Masakannya perlu diperbaiki.',g?'wow':m?'happy':'sad');
+$('#tv').innerHTML=(g?'😋 ENAK BANGET!<br>⭐⭐⭐':m?'🙂 Lumayan enak<br>⭐⭐':'😕 Kurang enak<br>⭐')+'<br><button class="btn" onclick="score()">Lanjutkan ▶</button>'},2400)}
+function score(){const t=title(S.pts);sfx.good();say('Chef sudah menghitung poinmu!','wow');
+show('<h2>🏆 Poin &amp; Gelar</h2><div class="big2">'+S.pts+'<small style="font-size:22px"> / 100</small></div><h1 style="font-size:clamp(24px,5vw,38px)">'+t[0]+'</h1><p class="sub">'+t[1]+'</p><table><tr><td>90–100</td><td>Master Chef Matematika</td></tr><tr><td>80–89</td><td>Chef Handal</td></tr><tr><td>70–79</td><td>Koki Berbakat</td></tr><tr><td>50–69</td><td>Koki Magang</td></tr><tr><td>0–49</td><td>Pemula Dapur</td></tr></table><button class="btn" onclick="refl()">Refleksi ▶</button>')}
+function refl(){say('Terakhir, ceritakan pengalamanmu. Tidak ada jawaban salah!','happy');
+const Q=['Dengan kata-katamu sendiri, apa beda peluang biasa dan peluang bersyarat?','Mengapa jumlah bahan berubah pada pengambilan tanpa pengembalian?','Kapan frekuensi harapan berguna di dapur atau kehidupan sehari-hari?','Bagian mana yang paling seru atau paling sulit, dan apa yang ingin kamu pelajari lagi?'];
+show('<h2>💭 Refleksi</h2>'+Q.map(x=>'<p><b>'+x+'</b></p><textarea placeholder="Tulis bebas di sini..."></textarea>').join('')+'<button class="btn" onclick="end()">Selesai ✔</button>')}
+function end(){sfx.ding();say('Terima kasih sudah memasak bersamaku! Miaw~ 💖','wow');
+show('<div class="chef">🎉</div><h1>Selamat!</h1><p class="sub">Kamu sudah menamatkan Math Cooking. Skor akhirmu: <b>'+S.pts+'</b></p><button class="btn alt" onclick="home()">🔄 Main Lagi</button>')}
+home();
+</script></body></html>
